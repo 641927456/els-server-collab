@@ -1,0 +1,32 @@
+{
+  "release": "launcher-v331",
+  "target": "friends-online",
+  "parent_launcher": 330,
+  "server_release": "maintenance-20261130-v330",
+  "changed_file": "tools/client_compatibility_profiles.json",
+  "registry_parent": "2c3a700e3183f5ae6a6dc5fd2ed48ddeca15bf02a806cff8c12cafd612884f26",
+  "registry_candidate": "9dc0c1d119eacdaf7d0de1fa04b3805c987602d74f4e90dbeefa709facbff6a4",
+  "corrected_dependency": {
+    "path": "tools/native_support.py",
+    "before": "5a2953517499859936bee22db097f491351e54bcda9cc86462452431fdb498b0",
+    "after": "d7341a13745d9fcaae2c4ba516e9d4c0d9e47b4af1f9d2a05a5e19661012fad6"
+  },
+  "client_identity": "c4579ea8d8cb0a409caf4fc24a68bb9aab7b2a07825275f6ad997431dc580268",
+  "launcher_sha256": "83bb2cbfc277ad1d469c5608d1670c3851cd644564e62eaa86fda454afbbb5d4",
+  "all_profile_dependencies_verified": {
+    "profiles": 1,
+    "dependencies": 38
+  },
+  "actual_online_component_preflight": {
+    "ok": true,
+    "uses_launcher_python_entry": true,
+    "client_sha256": "6c6b51809aec90f9b717a9e55d679f221315a6296d69da80510e3456423a1709",
+    "contract": "dx11-6c6b5180-v1",
+    "actual_component_identity": "c4579ea8d8cb0a409caf4fc24a68bb9aab7b2a07825275f6ad997431dc580268",
+    "critical_archive_count": 2,
+    "full_file_version_lock": true,
+    "game_process_launched": false
+  },
+  "originals_unchanged": true,
+  "gameplay_tested": false
+}
