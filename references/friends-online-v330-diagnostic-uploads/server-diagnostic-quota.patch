@@ -1,0 +1,10 @@
+--- a/els_server/diagnostic_reports.py
++++ b/els_server/diagnostic_reports.py
+@@ -265 +265,6 @@
+-                if db.execute('SELECT count(*) FROM reports WHERE account_id=? AND created>?',(account_id,now-3600)).fetchone()[0]>=limits.accepted_per_hour:raise ValueError('report_rate_limited')
++                accepted=db.execute('SELECT count(*) FROM reports WHERE account_id=? AND created>?',
++                                    (account_id,now-3600)).fetchone()[0]
++                automatic=server_summary['collection']=='automatic_gameplay_errors'
++                # Reserve one place for a player's complete, explicit report.
++                maximum=limits.accepted_per_hour-int(automatic)
++                if accepted>=maximum:raise ValueError('report_rate_limited')

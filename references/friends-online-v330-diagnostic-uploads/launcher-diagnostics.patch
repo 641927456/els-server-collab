@@ -1,0 +1,75 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -674 +674 @@
+-                using(var dialog=new DiagnosticsForm(DiagnosticService.Choices(),(id,note)=>DiagnosticService.Generate(root,id,note,selectedClient,account,credential),bundle=>DiagnosticService.Upload(root,bundle,selectedClient,account,credential),!String.IsNullOrEmpty(credential)&&!String.IsNullOrEmpty(account))){dialog.ShowDialog(this);}
++                using(var dialog=new DiagnosticsForm(DiagnosticService.Choices(),(id,note)=>DiagnosticService.Generate(root,id,note,selectedClient,account,credential),bundle=>DiagnosticService.Upload(bundle,account,credential),!String.IsNullOrEmpty(credential)&&!String.IsNullOrEmpty(account))){dialog.ShowDialog(this);}
+--- a/Diagnostics.cs
++++ b/Diagnostics.cs
+@@ -17,0 +18,16 @@
++    sealed class DiagnosticUploadRejected:IOException {
++        public DiagnosticUploadRejected(string code):base(MessageFor(code)){}
++        static string MessageFor(string code) {
++            switch(code) {
++                case "bundle_changed":return "预览后的诊断包已变化，请重新生成。";
++                case "bad_credentials":return "登录已失效，请重新登录后上传。诊断包已保留。";
++                case "report_rate_limited":return "服务器暂时限制诊断上传，请稍后重试。诊断包已保留。";
++                case "report_storage_full":return "服务器诊断存储已满，请先保存诊断包。";
++                case "report_storage_unavailable":return "服务器暂时无法保存诊断，请稍后重试。诊断包已保留。";
++                case "report_size":
++                case "report_expanded_size":
++                case "report_compression_ratio":return "服务器未接受这个诊断包的大小或压缩格式，请重新生成。";
++                default:return "服务器未确认这次诊断上传，诊断包仍保留在本地。";
++            }
++        }
++    }
+@@ -20 +36 @@
+-        public string RequestId,AttemptId,Description;
++        public string RequestId,AttemptId,Description,DiagnosticSession,ArchiveSha256;
+@@ -73,0 +90 @@
++            catch(DiagnosticUploadRejected error){MotionEffects.Feedback(upload,false);status.Text=error.Message;}
+@@ -147 +164 @@
+-            return new DiagnosticBundle {Archive=archive,RequestId=id,AttemptId=attempt,Description=description,Files=Strings(result["files"]),Omissions=Strings(result["omissions"]),Bytes=Convert.ToInt64(result["bytes"]),ExpandedBytes=Convert.ToInt64(result["expanded_bytes"]),Classification=reason};
++            return new DiagnosticBundle {Archive=archive,RequestId=id,AttemptId=attempt,Description=description,ArchiveSha256=Convert.ToString(result["sha256"]),DiagnosticSession=result.ContainsKey("diagnostic_session")?Convert.ToString(result["diagnostic_session"]):null,Files=Strings(result["files"]),Omissions=Strings(result["omissions"]),Bytes=Convert.ToInt64(result["bytes"]),ExpandedBytes=Convert.ToInt64(result["expanded_bytes"]),Classification=reason};
+@@ -149,4 +166,3 @@
+-        public static Task<string> Upload(string root,DiagnosticBundle bundle,string client,string name,string token){return Task.Run(()=>{
+-            if(bundle.Bootstrap)return LauncherBootstrapDiagnostics.Upload(bundle,name,token);
+-            var result=Run(root,"send",Request(root,bundle.AttemptId,bundle.Description,client,name,token,bundle.RequestId),bundle.Archive);var upload=result["upload"] as Dictionary<string,object>;string id=upload==null?"":Convert.ToString(upload["report_id"]);if(!Regex.IsMatch(id,"^D[0-9]{8}-[a-f0-9]{16}$"))throw new IOException("Diagnostic report ID missing");return id;
+-        });}
++        public static Task<string> Upload(DiagnosticBundle bundle,string name,string token) {
++            return Task.Run(()=>LauncherBootstrapDiagnostics.Upload(bundle,name,token));
++        }
+--- a/LauncherBootstrapDiagnostics.cs
++++ b/LauncherBootstrapDiagnostics.cs
+@@ -183 +183 @@
+-            return new DiagnosticBundle {Archive=archive,RequestId=id,AttemptId=attempt,Description=description,Files=members.Keys.ToArray(),Omissions=omissions.ToArray(),Bytes=new FileInfo(archive).Length,ExpandedBytes=expanded,Classification=classification.reason,Bootstrap=true};
++            return new DiagnosticBundle {Archive=archive,ArchiveSha256=BundleDigest(archive),RequestId=id,AttemptId=attempt,Description=description,Files=members.Keys.ToArray(),Omissions=omissions.ToArray(),Bytes=new FileInfo(archive).Length,ExpandedBytes=expanded,Classification=classification.reason,Bootstrap=true};
+@@ -188,2 +188,6 @@
+-        internal static string Exchange(Stream stream,byte[] body,string name,string token,string requestId) {
+-            WriteReply(stream,new {op="diagnostic_upload",name=name,token=token,size=body.Length,sha256=Digest(body),request_id=requestId});var result=ReadReply(stream);
++        internal static string Exchange(Stream stream,byte[] body,string name,string token,string requestId,string diagnosticSession=null) {
++            var request=new Dictionary<string,object>{{"op","diagnostic_upload"},{"name",name},{"token",token},
++                {"size",body.Length},{"sha256",Digest(body)},{"request_id",requestId}};
++            if(Regex.IsMatch(diagnosticSession??"","^[a-f0-9]{32}$"))request["diagnostic_session"]=diagnosticSession;
++            WriteReply(stream,request);
++            var result=ReadReply(stream);
+@@ -191,2 +195,10 @@
+-            object report;string id=result.TryGetValue("report_id",out report)?Convert.ToString(report):"";if(!Program.Ok(result)||!Regex.IsMatch(id,"^D[0-9]{8}-[a-f0-9]{16}$"))throw new IOException("Diagnostic upload not confirmed");return id;
+-        }
++            object report;string id=result.TryGetValue("report_id",out report)?Convert.ToString(report):"";if(!Program.Ok(result)){object code;throw new DiagnosticUploadRejected(result.TryGetValue("error",out code)?Convert.ToString(code):"");}
++            if(!Regex.IsMatch(id,"^D[0-9]{8}-[a-f0-9]{16}$"))throw new IOException("Diagnostic upload not confirmed");return id;
++        }
++        static byte[] ReadBundle(string path) {
++            using(var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read)) {
++                if(stream.Length<1||stream.Length>2*1024*1024)throw new IOException("Diagnostic upload size");
++                return Program.Exact(stream,(int)stream.Length);
++            }
++        }
++        static string BundleDigest(string path) {return Digest(ReadBundle(path));}
+@@ -196 +208,3 @@
+-            long size=new FileInfo(path).Length;if(size<1||size>2*1024*1024)throw new IOException("Diagnostic upload size");byte[] body=File.ReadAllBytes(path);
++            byte[] body=ReadBundle(path);
++            if(!String.Equals(Digest(body),bundle.ArchiveSha256,StringComparison.Ordinal))
++                throw new DiagnosticUploadRejected("bundle_changed");
+@@ -199 +213 @@
+-                    ssl.ReadTimeout=10000;ssl.WriteTimeout=10000;ssl.AuthenticateAsClient(Program.Host,null,SslProtocols.Tls12,false);return Exchange(ssl,body,name,token,bundle.RequestId);
++                    ssl.ReadTimeout=45000;ssl.WriteTimeout=30000;ssl.AuthenticateAsClient(Program.Host,null,SslProtocols.Tls12,false);return Exchange(ssl,body,name,token,bundle.RequestId,bundle.DiagnosticSession);
