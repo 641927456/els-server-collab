@@ -1,0 +1,161 @@
+{
+  "release": "maintenance-20261130-v326",
+  "channel": "friends-online",
+  "parent_release": "maintenance-20261130-v325",
+  "installed_runtime_sha256": "7dbe411f78a534da845362f1c6122e572836557c483ccdc324ed852d2d0ba4cb",
+  "launcher_exe_sha256": "f5bd5d92bf36be2e4b349b83a468a889a309b2a3a28af741e18130e0cff9e283",
+  "signed_client_identity": "61167040871400e195faec395ef9f23fde0cd1ab7e401cd5d0f0290c23c7fbc7",
+  "public_ready_at": "2026-11-30T03:55:28.636762+00:00",
+  "files": [
+    {
+      "path": "client-support/tools/client_compatibility_profiles.json",
+      "size": 15054,
+      "sha256": "cb97bb494e75ea131eedab16ef23aebb42de9dfbf753b12c90ae033a787a6611"
+    },
+    {
+      "path": "client-support/tools/native_support.json",
+      "size": 2235616,
+      "sha256": "373e6aacb3700b0051bc79329956a0b0f8f091bdda3d6d298662d3b694fafa0b"
+    },
+    {
+      "path": "client-support/tools/native_support.py",
+      "size": 969,
+      "sha256": "5a2953517499859936bee22db097f491351e54bcda9cc86462452431fdb498b0"
+    },
+    {
+      "path": "launcher/AutoUpdate.cs",
+      "size": 15105,
+      "sha256": "ca95dad6b67adf48d1f7e084df97d27f1944d9afa91904b27b327e23d10b3358"
+    },
+    {
+      "path": "launcher/LeanRuntime.cs",
+      "size": 3507,
+      "sha256": "eb31c5f1baa4c7e06bc47588c567c7fc22fa364a18f29ea263dd620223b83823"
+    },
+    {
+      "path": "online-source/els_server/data/consumable_extensions.json",
+      "size": 211070,
+      "sha256": "fd998e0e3b48e9aeda29c87ef071d14f63671e00117389042ae202331ac3d46a"
+    },
+    {
+      "path": "online-source/els_server/data/special_task_readers.json",
+      "size": 3741,
+      "sha256": "fbdd7ec468336298aaf2fe73b588e2659eb809e45def55648402f82784bf08a2"
+    },
+    {
+      "path": "online-source/els_server/domain/acquisition_policy.py",
+      "size": 25549,
+      "sha256": "8a7718d620737632d008667d1f14454d34791c9c71d2f28c29878a953cae3b1a"
+    },
+    {
+      "path": "online-source/els_server/domain/consumable_extensions.py",
+      "size": 2673,
+      "sha256": "8e988a1df1d21ffeb667002a2de2e9ab0b876611ed62493824773ccc326b5a3e"
+    },
+    {
+      "path": "online-source/els_server/domain/npc_training_flow.py",
+      "size": 7831,
+      "sha256": "2a4d44e0a521d96673598520ba856414c2e9c9bd8c2d7ad60ac46377d9364462"
+    },
+    {
+      "path": "online-source/els_server/domain/pet_expedition.py",
+      "size": 11290,
+      "sha256": "752e80e2ae07a144b8aa420d09ffcf243a0b63b8161d0e8ae9096e01f5c1dc7a"
+    },
+    {
+      "path": "online-source/els_server/storage/account_cartridge_registration.py",
+      "size": 36873,
+      "sha256": "9b427f6043e47bbe64135ea7b821bb809c3789739937d119e70a50215f5b1499"
+    },
+    {
+      "path": "online-source/els_server/storage/achievement_history.py",
+      "size": 54885,
+      "sha256": "b387b4da52d616cd65473c58b5bf7c8234a05c6238ed61bf961cc830bd2e49f2"
+    },
+    {
+      "path": "online-source/els_server/storage/attendance_2026_awards.py",
+      "size": 19850,
+      "sha256": "15faf7bb5876c2acc16fd6e3e4f20f9b83e5be36f2417f977cbff879d625fb87"
+    },
+    {
+      "path": "online-source/els_server/storage/attendance_2026_progress.py",
+      "size": 19069,
+      "sha256": "947967516b2c185687ce98ecc8d04551ab1e3d109c813c07cf8ddf028491a83e"
+    },
+    {
+      "path": "online-source/els_server/storage/attendance_2026_tasks.py",
+      "size": 8490,
+      "sha256": "9e9d5158fb71308e7be7269839be55f7cbce4f743cb828358b22a32e75cecc72"
+    },
+    {
+      "path": "online-source/els_server/storage/attendance_archive_guards.py",
+      "size": 1806,
+      "sha256": "7ef14dfdb4173c2ce117856df41c9e4de3ee2bfae895d80d01f5a3e0872fe4f2"
+    },
+    {
+      "path": "online-source/els_server/storage/bag_moves.py",
+      "size": 6357,
+      "sha256": "df263252d46b85cfed4e3a2a2588bc73282b1e926ff30185480d8b79b6e8321d"
+    },
+    {
+      "path": "online-source/els_server/storage/bank_state.py",
+      "size": 21900,
+      "sha256": "6ac1844d998ca861b2898d15403603c449b2562100eae8cce04876e8c85cbc8d"
+    },
+    {
+      "path": "online-source/els_server/storage/boosting_2026_gear_scroll_policy.py",
+      "size": 15723,
+      "sha256": "6f4130ff98d3a5c18a88c3906e9487282c9bafe6784bc51d45473ef33924fccc"
+    },
+    {
+      "path": "online-source/els_server/storage/equipment_receipt_state.py",
+      "size": 4140,
+      "sha256": "5cd0660e5d0a9f5f93d4d65775a28c5f56cd96464a3646dfd2e5392df4ec6085"
+    },
+    {
+      "path": "online-source/els_server/storage/equipment_reforge.py",
+      "size": 11366,
+      "sha256": "d5575854c9224e599f2ad6fe2a19313ba3b403d4a75c898a04016b363f352bdc"
+    },
+    {
+      "path": "online-source/els_server/storage/fixed_cubes.py",
+      "size": 22175,
+      "sha256": "c95578f18b1297e2bf849e4bf061ff506f8c8b2abf57afc86db71934904dbe82"
+    },
+    {
+      "path": "online-source/els_server/storage/inventory_actions.py",
+      "size": 15894,
+      "sha256": "109d620ffe6bc13bc025d33386e9c0a6d8c3d2e90e3039189887f3cc16f8fb0c"
+    },
+    {
+      "path": "online-source/els_server/storage/inventory_receipt_images.py",
+      "size": 3806,
+      "sha256": "cf7806170a6ba6c40d0aece6bb5297ebec9759131e48c7fa82651c67b11a654b"
+    },
+    {
+      "path": "online-source/els_server/storage/life_stamina.py",
+      "size": 3863,
+      "sha256": "b2474c2b90ede3c154d2ea3521cf6e1f64c88d5cbdd5b99352b4b4d6ffa4d8eb"
+    },
+    {
+      "path": "online-source/els_server/storage/pet_expedition.py",
+      "size": 22342,
+      "sha256": "6b4f8f3e9f5d7a415712dc937a956d3c5f7f56fbc20a442f43a0fa1c0a9f4918"
+    },
+    {
+      "path": "online-source/els_server/storage/seal_quests.py",
+      "size": 74125,
+      "sha256": "c731e7d34ea8c58e93d718ae21193dbe984119dab875221e0039f689a1269e2a"
+    },
+    {
+      "path": "online-source/els_server/storage/title_counts.py",
+      "size": 10004,
+      "sha256": "c41795c6bb02a4de0f5e33d19ed3d455f14de2a7d3420fe51d3d8b02feaaac9e"
+    },
+    {
+      "path": "online-source/els_server/storage/wear_moves.py",
+      "size": 10798,
+      "sha256": "6487dd9b2cbb91fe1ebd411930bf74388806a83f996ceabc1c5d569e6b9df532"
+    }
+  ]
+}
